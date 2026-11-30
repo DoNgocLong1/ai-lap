@@ -11,3 +11,9 @@ class TicketOut(BaseModel):
     severity: Literal["low", "medium", "high", "critical"]
     module: str
     summary: str
+
+
+class TicketLabel(BaseModel):
+    category: Literal["bug", "feature", "question"]
+    severity: Literal["low", "medium", "high"]
+    module: str = Field(description="Tên màn hình/chức năng, viết thường, không dấu")

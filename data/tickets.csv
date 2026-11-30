@@ -1,0 +1,51 @@
+id,title,description,category
+1,Thông báo quá nhiều,Mỗi bình luận đều gửi một email; muốn gom lại thành 1 email mỗi ngày,feature
+2,Sao không có chế độ tối?,Làm ban đêm nhìn màn hình trắng rất mỏi mắt,feature
+3,Có thể thêm đăng nhập bằng vân tay không?,Trên app điện thoại muốn đăng nhập bằng vân tay cho nhanh,feature
+4,Ý kiến về bộ lọc phòng ban,Chọn lọc theo phòng Kế toán nhưng vẫn hiện hồ sơ của phòng Nhân sự,bug
+5,Cần thêm thông báo khi hồ sơ được duyệt,Hệ thống vẫn có thông báo khi duyệt nhưng từ hôm qua không ai nhận được nữa,bug
+6,Giao diện tiếng Anh,"Tài khoản của tôi đang hiện tiếng Việt, đổi sang tiếng Anh ở mục nào?",question
+7,Cho hỏi có xuất báo cáo theo quý được không?,Hiện chỉ có báo cáo tháng; bên tôi cần thêm báo cáo theo quý,feature
+8,Tôi có làm sai gì không?,Upload ảnh JPG đúng định dạng cho phép nhưng vẫn bị báo sai định dạng,bug
+9,Tìm kiếm không ra theo số điện thoại,Ô tìm kiếm hiện chỉ tìm theo tên và mã hồ sơ; cần tìm được cả theo số điện thoại,feature
+10,Sao lưu dữ liệu,Bản sao lưu đêm qua dung lượng 0 KB và không khôi phục được,bug
+11,Không xóa được nhiều hồ sơ cùng lúc,Phải xóa từng hồ sơ một; cần chọn nhiều hồ sơ để xóa hàng loạt,feature
+12,Phiên đăng nhập hết hạn quá nhanh,Phiên hết hạn sau 30 phút đúng như cấu hình nhưng chúng tôi muốn kéo dài lên 8 tiếng,feature
+13,Thêm lại nút Xóa,Sau bản cập nhật hôm qua nút Xóa hồ sơ biến mất dù tôi vẫn có quyền xóa,bug
+14,Đề xuất sửa lại cách tính tổng tiền,Tổng tiền hóa đơn đang cộng thiếu dòng chi tiết cuối cùng,bug
+15,Không tìm thấy chức năng xuất Excel,Nghe nói đã có xuất Excel nhưng tôi tìm mãi không thấy nút ở đâu,question
+16,Hệ thống bị lỗi upload?,"Muốn tải lên cả thư mục nhiều file thì làm thế nào, hay phải nén lại?",question
+17,Yêu cầu hỗ trợ gấp,Cả phòng kế toán không ai vào được màn hình thanh toán từ sáng nay,bug
+18,Bảng hồ sơ khó xem trên điện thoại,Muốn bảng tự thu gọn thành dạng thẻ khi mở trên điện thoại,feature
+19,Lỗi không xóa được hồ sơ,Hồ sơ đã duyệt thì không có nút xóa; quy định là vậy hay tôi thao tác sai?,question
+20,Sao tôi bấm Lưu mà không được?,"Điền đủ form hồ sơ, bấm Lưu thì vòng xoay quay mãi không xong",bug
+21,Đề xuất về bảo mật,"Hệ thống đã hỗ trợ xác thực hai lớp chưa, nếu có thì bật ở đâu?",question
+22,Báo cáo bị thiếu cột người duyệt,Báo cáo tháng chưa có cột người duyệt nên phải tra tay từng hồ sơ,feature
+23,Nút Duyệt dễ bấm nhầm,Nút Duyệt và Từ chối cùng màu xám; nên đổi nút Duyệt sang màu xanh,feature
+24,Phiên đăng nhập,Không thao tác bao lâu thì hệ thống tự đăng xuất?,question
+25,Muốn thêm thành viên,"Tôi là admin, cần mời 5 người mới vào nhóm thì thao tác ở đâu?",question
+26,Sắp xếp danh sách sai,Danh sách đang sắp theo ngày tạo; mọi người muốn mặc định sắp theo hạn xử lý,feature
+27,Không gửi được thông báo qua Zalo,Hệ thống hiện chỉ gửi qua email; chúng tôi cần thêm kênh Zalo,feature
+28,Hệ thống chạy sai quy trình,Hiện hồ sơ chỉ cần 1 người duyệt nhưng công ty muốn chuyển sang duyệt 2 cấp,feature
+29,Giới hạn upload 10MB quá nhỏ,File scan hồ sơ thường 20-30MB nên cần nâng giới hạn,feature
+30,Cần chức năng khôi phục hồ sơ,Tôi lỡ xóa hồ sơ; hệ thống có thùng rác để lấy lại không?,question
+31,Giới hạn dung lượng upload là bao nhiêu?,Cho hỏi mỗi file được tải lên tối đa bao nhiêu MB,question
+32,Báo cáo bị sai số liệu?,Số trên báo cáo tháng khác số tôi tự đếm; báo cáo có tính cả hồ sơ bị từ chối không?,question
+33,Thêm chữ ký điện tử,Muốn ký duyệt hồ sơ bằng chữ ký điện tử ngay trên hệ thống,feature
+34,Hồ sơ bị khóa không sửa được,Hồ sơ đã gửi duyệt thì không sửa được; tôi cần sửa thì phải làm gì?,question
+35,Email nhắc việc,Hạn xử lý là thứ 6 nhưng email nhắc lại gửi vào thứ 7,bug
+36,Lỗi khi in?,Muốn in hồ sơ ra khổ A5 thì chỉnh ở đâu?,question
+37,Hóa đơn sai tên công ty,Công ty vừa đổi tên; tôi tự cập nhật trên hóa đơn ở đâu hay phải liên hệ hỗ trợ?,question
+38,Làm sao để in được hóa đơn?,"Bấm In thì file tải về trống trơn, tuần trước vẫn in bình thường",bug
+39,Bắt đổi mật khẩu mỗi 90 ngày gây phiền,Đề nghị cho admin tự cấu hình chu kỳ đổi mật khẩu,feature
+40,Không đăng nhập được,Tôi quên mật khẩu và không biết lấy lại thế nào,question
+41,Có cách nào để không bị đăng xuất không?,Đã tick Ghi nhớ đăng nhập nhưng cứ 5 phút lại bị văng ra,bug
+42,Nút Duyệt bị mất,Tài khoản nhân viên mới không thấy nút Duyệt; vai trò nào thì mới có nút này?,question
+43,Hướng dẫn xuất Excel,"Làm đúng hướng dẫn nhưng file Excel tải về không mở được, báo file hỏng",bug
+44,Về số liệu dashboard,Dashboard ghi 12 hồ sơ chờ duyệt nhưng vào danh sách đếm chỉ có 9,bug
+45,Không thấy hồ sơ vừa tạo,"Tạo hồ sơ báo thành công nhưng tìm trong danh sách không có, F5 cũng không thấy",bug
+46,Lỗi 500 khi đổi mật khẩu,Bấm Đổi mật khẩu thì trang báo lỗi 500,bug
+47,Lỗi không xuất được PDF,"Màn báo cáo chỉ có nút xuất Excel, không có PDF nên rất bất tiện",feature
+48,Báo cáo tháng có cần chờ lâu vậy không?,"Trước đây mở báo cáo tháng mất 3 giây, từ tuần này mất gần 4 phút",bug
+49,Mong muốn tìm kiếm chính xác hơn,Gõ đúng mã hồ sơ HS-1023 mà kết quả lại ra HS-1032,bug
+50,Thông báo không hiện,"Lúc trước tôi tắt thông báo trình duyệt, giờ muốn bật lại thì vào đâu?",question
