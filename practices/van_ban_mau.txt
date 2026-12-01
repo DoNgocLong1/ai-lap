@@ -1,0 +1,13 @@
+Học Python từ nền tảng JavaScript
+
+Python là một ngôn ngữ lập trình phổ biến. Python được dùng trong web, dữ liệu, tự động hóa và AI. Nhiều lập trình viên JavaScript chọn Python làm ngôn ngữ thứ hai, vì cú pháp của Python ngắn gọn và dễ đọc.
+
+Khi chuyển từ JavaScript sang Python, bạn cần chú ý một số khác biệt. JavaScript dùng dấu ngoặc nhọn để tạo khối lệnh. Python dùng thụt lề. JavaScript có null và undefined; Python chỉ có None. Trong JavaScript, [] là truthy. Trong Python, list rỗng là falsy!
+
+Dữ liệu là trung tâm của AI. Để xây dựng ứng dụng AI, bạn cần đọc dữ liệu, làm sạch dữ liệu và biến đổi dữ liệu. Thư viện pandas giúp bạn xử lý dữ liệu dạng bảng. Thư viện NumPy giúp bạn tính toán trên vector và ma trận.
+
+Ứng dụng LLM (Large Language Model) thường gồm ba phần: prompt, model và dữ liệu. Prompt mô tả yêu cầu. Model sinh câu trả lời. Dữ liệu giúp model trả lời đúng hơn. Kỹ thuật RAG lấy dữ liệu liên quan, rồi đưa dữ liệu đó vào prompt.
+
+Năm 2026, nhu cầu tuyển kỹ sư AI vẫn tăng. Kỹ sư AI cần biết Python, biết gọi API, biết xây dựng RAG và biết đánh giá kết quả. Kỹ sư AI giỏi cũng cần hiểu sản phẩm và người dùng.
+
+Lời khuyên cuối: học Python mỗi ngày, viết code mỗi ngày, đọc code của người khác mỗi ngày. PYTHON, Python, python — viết hoa hay viết thường thì vẫn là một từ.
