@@ -8,9 +8,9 @@ File này gồm 2 phần:
 
 Cách chạy:
   1. Cài pytest:            uv add --dev pytest     (hoặc: pip install pytest)
-  2. Chạy toàn bộ test:     pytest nhom1.py -v
-  3. Chạy test một bài:     pytest nhom1.py -v -k bai1     (bai1, bai2, bai3, bai4)
-  4. Kiểm tra style:        ruff check nhom1.py && ruff format nhom1.py
+  2. Chạy toàn bộ test:     pytest practices/nhom1.py -v
+  3. Chạy test một bài:     pytest practices/nhom1.py -v -k bai1     (bai1, bai2, bai3, bai4)
+  4. Kiểm tra style:        ruff check practices/nhom1.py && ruff format practices/nhom1.py
 
 Lúc mới bắt đầu, mọi test đều FAILED (NotImplementedError). Mục tiêu: tất cả PASSED.
 Đề bài đầy đủ nằm trong tài liệu "20 bài luyện tập Python — từ JavaScript đến AI/LLM".
