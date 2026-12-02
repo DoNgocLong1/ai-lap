@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 
-from app.llm import complete
+from anthropic.types import TextBlock
+
+from app.llm import call_llm
 from app.schemas import TicketOut
 
 MODEL = "claude-haiku-5-5"
@@ -39,4 +41,12 @@ def build_request(content: str) -> ClassifyRequest:
 
 async def classify_ticket(content: str) -> TicketOut:
     request: ClassifyRequest = build_request(content)
-    return parse_llm_output(await complete(request.system, content, request.max_tokens))
+    msg = await call_llm(
+        system_prompt=request.system,
+        messages=[{"role": "user", "content": content}],
+        max_tokens=request.max_tokens,
+    )
+    for block in msg.content:
+        if isinstance(block, TextBlock):
+            return parse_llm_output(block.text)
+    raise ValueError(f"LLM không trả về text (stop_reason={msg.stop_reason})")

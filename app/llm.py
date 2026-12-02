@@ -1,8 +1,8 @@
 import logging
 import os
 
-from anthropic import AsyncAnthropic
-from anthropic.types import TextBlock
+from anthropic import AsyncAnthropic, omit
+from anthropic.types import Message, MessageParam, ToolChoiceParam, ToolParam
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -11,14 +11,22 @@ client = AsyncAnthropic(max_retries=3, timeout=30)
 DEFAULT_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
 
 
-async def complete(
-    system_prompt: str, content: str, max_tokens: int, model: str = DEFAULT_MODEL
-) -> str:
+async def call_llm(
+    *,
+    system_prompt: str,
+    messages: list[MessageParam],
+    max_tokens: int,
+    model: str = DEFAULT_MODEL,
+    tools: list[ToolParam] | None = None,
+    tool_choice: ToolChoiceParam | None = None,
+) -> Message:
     msg = await client.messages.create(
         model=model,
         max_tokens=max_tokens,
         system=system_prompt,
-        messages=[{"role": "user", "content": content}],
+        tools=tools or omit,  # không có tool thì không gửi trường tools lên API
+        tool_choice=tool_choice or omit,
+        messages=messages,
     )
 
     log.info(
@@ -28,7 +36,4 @@ async def complete(
         msg.usage.output_tokens,
         msg.stop_reason,
     )
-    for block in msg.content:
-        if isinstance(block, TextBlock):
-            return block.text
-    raise ValueError(f"LLM không trả về text (stop_reason={msg.stop_reason})")
+    return msg
