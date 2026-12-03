@@ -1,0 +1,54 @@
+{
+  "features": [
+    {
+      "name": "Tạo hồ sơ",
+      "actor": "Chuyên viên",
+      "evidence": "Chuyên viên tạo mới một hồ sơ bằng cách nhập thông tin người nộp, loại hồ sơ và ngày tiếp nhận. Hệ thống tự sinh mã hồ sơ theo định dạng HS-năm-số thứ tự, ví dụ HS-2026-0001. Hồ sơ mới tạo có trạng thái Nháp."
+    },
+    {
+      "name": "Tra cứu hồ sơ",
+      "actor": "Chuyên viên, Trưởng phòng",
+      "evidence": "Chuyên viên và Trưởng phòng tra cứu hồ sơ theo mã hồ sơ, tên người nộp hoặc trạng thái. Kết quả hiển thị dạng danh sách, phân trang 20 dòng mỗi trang."
+    },
+    {
+      "name": "Cập nhật hồ sơ",
+      "actor": "Chuyên viên",
+      "evidence": "Chuyên viên được sửa thông tin hồ sơ khi hồ sơ đang ở trạng thái Nháp hoặc Bị trả lại. Hồ sơ đã trình duyệt thì không được sửa."
+    },
+    {
+      "name": "Trình duyệt hồ sơ",
+      "actor": "Chuyên viên",
+      "evidence": "Sau khi hoàn tất nhập liệu, Chuyên viên bấm nút Trình để gửi hồ sơ lên Trưởng phòng. Hồ sơ chuyển sang trạng thái Chờ duyệt và Trưởng phòng nhận được thông báo trên hệ thống."
+    },
+    {
+      "name": "Duyệt hồ sơ",
+      "actor": "Trưởng phòng",
+      "evidence": "Thao tác thứ nhất là duyệt hồ sơ: hồ sơ chuyển sang trạng thái Đã duyệt và không thể chỉnh sửa."
+    },
+    {
+      "name": "Trả lại hồ sơ",
+      "actor": "Trưởng phòng",
+      "evidence": "Thao tác thứ hai là trả lại hồ sơ cho chuyên viên, bắt buộc nhập lý do; hồ sơ chuyển sang trạng thái Bị trả lại."
+    },
+    {
+      "name": "Lưu vết lịch sử thay đổi",
+      "actor": null,
+      "evidence": "Mọi thao tác tạo, sửa, trình, duyệt và trả lại đều được hệ thống tự động ghi nhận gồm: thời điểm, tài khoản thực hiện, giá trị trước và sau khi thay đổi. Lịch sử này không cho phép xóa."
+    },
+    {
+      "name": "Đính kèm tệp",
+      "actor": "Chuyên viên",
+      "evidence": "HS-08 | Đính kèm tệp | Chuyên viên | Mỗi tệp tối đa 20 MB, định dạng PDF, DOCX, JPG"
+    },
+    {
+      "name": "Xuất danh sách hồ sơ ra Excel",
+      "actor": null,
+      "evidence": "HS-09 | Xuất danh sách hồ sơ ra Excel | - | Xuất theo bộ lọc tra cứu đang chọn"
+    },
+    {
+      "name": "Quản lý danh mục loại hồ sơ",
+      "actor": "Quản trị viên",
+      "evidence": "HS-10 | Quản lý danh mục loại hồ sơ | Quản trị viên | Thêm, sửa, ngừng sử dụng loại hồ sơ"
+    }
+  ]
+}

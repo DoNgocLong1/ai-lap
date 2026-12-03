@@ -13,9 +13,10 @@ conv = DocumentConverter()
 
 for file in sorted((BASE / "data/docs").iterdir()):
     if file.suffix.lower() == ".pdf":
-        text = "\n".join(str(page.get_text()) for page in pymupdf.open(file))
-        (out / f"{file.stem}.pymuppdf.md").write_text(text, encoding="utf-8")
-        print(f"{file.name:<28} PyMuPDF: {len(text):>6} ký tự")
+        with pymupdf.open(file) as doc:
+            text = "\n".join(str(page.get_text()) for page in doc)
+            (out / f"{file.stem}.pymuppdf.md").write_text(text, encoding="utf-8")
+            print(f"{file.name:<28} PyMuPDF: {len(text):>6} ký tự")
     md = conv.convert(str(file)).document.export_to_markdown()
     (out / f"{file.stem}.docling.md").write_text(md, encoding="utf-8")
     print(f"{file.name:<28} Docling: {len(md):>6} ký tự")

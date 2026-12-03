@@ -208,6 +208,8 @@ block.input   # đã là dict, không cần json.loads
 
 `msg.content[0].text` vừa bị Pyright báo lỗi kiểu, vừa có thể lỗi khi chạy nếu block đầu không phải `text`.
 
+Chi tiết về các loại block và cách đọc xem phần **02. `msg.content`** ở cuối file.
+
 ### `stop_reason`: vì sao model dừng
 
 | Giá trị | Ý nghĩa | Cần làm gì |
@@ -287,3 +289,144 @@ messages     hội thoại user/assistant   id, model    để log và kiểm tr
 tools        khuôn dữ liệu (schema)
 tool_choice  có/phải/không gọi tool
 ```
+
+# 02. `msg.content`: các block trong câu trả lời
+
+`msg.content` **không phải chuỗi text** mà là **danh sách block**. Text chỉ là một loại block trong đó.
+
+## Vì sao là danh sách block
+
+Một câu trả lời có thể chứa nhiều loại nội dung cùng lúc: vừa viết text, vừa gọi tool, có khi có cả phần suy nghĩ (thinking). Một chuỗi `str` không chứa được những thứ đó một cách có cấu trúc. Vì vậy API trả về list, mỗi phần tử tự cho biết nó là loại gì qua trường `type`.
+
+## Ví dụ theo từng tình huống
+
+**Không có tool, hỏi đáp bình thường:**
+
+```python
+msg.content == [
+    TextBlock(type="text", text="Xin chào! Tôi có thể giúp gì?"),
+]
+```
+
+**Có tool, `tool_choice` là `auto`, model quyết định gọi tool:**
+
+```python
+msg.content == [
+    TextBlock(type="text", text="Tôi sẽ lưu các chức năng tìm được."),
+    ToolUseBlock(
+        type="tool_use",
+        id="toolu_01A...",
+        name="save_feature",
+        input={"features": [{"name": "Đăng nhập", "actor": "Người dùng", "evidence": "..."}]},
+    ),
+]
+```
+
+Model có thể viết một câu trước khi gọi tool.
+
+**Ép gọi tool bằng `tool_choice={"type": "tool", "name": ...}`** (`ch3_eval.py`, `ch4_extract.py`):
+
+```python
+msg.content == [
+    ToolUseBlock(type="tool_use", name="save_feature", input={...}),
+]
+```
+
+Bị ép thì model gọi tool ngay, **không viết text**. Code chỉ tìm `TextBlock` sẽ không thấy gì.
+
+## Các loại block thường gặp
+
+| `type` | Class | Thuộc tính chính |
+|---|---|---|
+| `text` | `TextBlock` | `.text`: đoạn văn model viết |
+| `tool_use` | `ToolUseBlock` | `.name`: tên tool, `.input`: dữ liệu điền vào tool (dict), `.id`: mã để gửi `tool_result` lại |
+| `thinking` | `ThinkingBlock` | `.thinking`: phần suy nghĩ, chỉ có khi bật `thinking` |
+
+## Nhiều block cùng `type`
+
+Một response **có thể có nhiều block cùng `type`**:
+
+| Tình huống | Ví dụ |
+|---|---|
+| Nhiều `tool_use`: gọi tool song song (parallel tool use) | Hỏi thời tiết 2 thành phố → 2 block `get_weather` với 2 `id` khác nhau |
+| Nhiều `text` xen kẽ với block khác | `text` → `tool_use` → `text` → `tool_use` |
+| Nhiều `text` khi dùng citations | Mỗi đoạn text gắn với nguồn trích dẫn riêng |
+| Nhiều `thinking` | Suy nghĩ → gọi tool → suy nghĩ tiếp |
+
+```python
+[
+    TextBlock(type="text", text="Tôi sẽ tra cả hai thành phố."),
+    ToolUseBlock(type="tool_use", id="toolu_01", name="get_weather", input={"city": "Hà Nội"}),
+    ToolUseBlock(type="tool_use", id="toolu_02", name="get_weather", input={"city": "TP.HCM"}),
+]
+```
+
+Khi gửi kết quả tool lại cho model, phải có **đủ một `tool_result` cho mỗi `id`**.
+
+### Ảnh hưởng tới `next(...)`
+
+```python
+next(b for b in msg.content if b.type == "tool_use")
+```
+
+`next` chỉ lấy block **đầu tiên** khớp điều kiện. Nếu model gọi tool nhiều lần, các block sau **bị bỏ qua mà không có cảnh báo**. Hai cách xử lý:
+
+```python
+# Cách 1: tắt gọi song song, bảo đảm tối đa 1 block tool_use
+tool_choice={"type": "tool", "name": "save_feature", "disable_parallel_tool_use": True}
+
+# Cách 2: gom kết quả từ mọi block tool_use
+features = []
+for b in msg.content:
+    if b.type == "tool_use":
+        features += SrsExtract.model_validate(b.input).features
+```
+
+Với bài trích xuất chỉ cần một lần gọi tool, cách 1 gọn và chắc chắn hơn.
+
+## Đọc một dòng xử lý `content`
+
+```python
+data = SrsExtract.model_validate(
+    next(b for b in msg.content if b.type == "tool_use").input
+)
+```
+
+Đọc từ trong ra ngoài:
+
+1. `(b for b in msg.content if b.type == "tool_use")`: generator, chỉ giữ các block `tool_use`.
+2. `next(...)`: lấy block đầu tiên. Không có block nào thì báo `StopIteration`.
+3. `.input`: dict model điền theo `input_schema`, ví dụ `{"features": [...]}`.
+4. `SrsExtract.model_validate(...)`: Pydantic kiểm tra dict đúng cấu trúc, trả về object `SrsExtract`. Sai thì báo `ValidationError`.
+
+Lỗi hay gặp: truyền **cả block** vào `model_validate` thay vì `block.input`.
+
+## `b.type == ...` hay `isinstance(...)`
+
+Cả hai đều lọc được block và đều giúp Pylance biết kiểu của `b`, nên dùng được `.text`, `.input`:
+
+```python
+from anthropic.types import ToolUseBlock
+
+next(b for b in msg.content if b.type == "tool_use")
+next(b for b in msg.content if isinstance(b, ToolUseBlock))
+```
+
+## Mẫu lấy dữ liệu an toàn
+
+| Muốn lấy | Cách viết |
+|---|---|
+| Toàn bộ text | `"".join(b.text for b in msg.content if b.type == "text")` |
+| Text, có giá trị mặc định | `next((b.text for b in msg.content if b.type == "text"), "")` |
+| Mọi lần gọi tool | `[b for b in msg.content if b.type == "tool_use"]` |
+| Một tool, khi chắc chắn chỉ có một | `next(b for b in msg.content if b.type == "tool_use")` |
+
+Trước khi đọc `content`, kiểm tra `stop_reason`:
+
+```python
+if msg.stop_reason == "max_tokens":
+    ...  # câu trả lời bị cắt, input của tool_use có thể thiếu trường
+```
+
+- `stop_reason == "tool_use"`: tìm block `tool_use`.
+- `stop_reason == "end_turn"`: lấy block `text`.

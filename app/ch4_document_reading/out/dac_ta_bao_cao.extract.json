@@ -1,0 +1,39 @@
+{
+  "features": [
+    {
+      "name": "Xem báo cáo tháng",
+      "actor": "Trưởng phòng",
+      "evidence": "Trưởng phòng có thể xem báo cáo tổng hợp số hồ sơ đã tiếp nhận, đang xử lý, đã hoàn thành và quá hạn của phòng mình trong một tháng bất kỳ. Báo cáo hiển thị dạng bảng, có dòng tổng cộng ở cuối."
+    },
+    {
+      "name": "Lọc báo cáo theo khoảng thời gian",
+      "actor": null,
+      "evidence": "Màn hình báo cáo cho phép chọn ngày bắt đầu và ngày kết thúc để lọc số liệu. Khoảng thời gian tối đa là 12 tháng. Nếu ngày kết thúc nhỏ hơn ngày bắt đầu, hệ thống hiển thị thông báo lỗi và không thực hiện lọc."
+    },
+    {
+      "name": "Xem biểu đồ tỷ lệ hồ sơ đúng hạn",
+      "actor": "Lãnh đạo",
+      "evidence": "Lãnh đạo xem được biểu đồ cột thể hiện tỷ lệ hồ sơ xử lý đúng hạn của từng phòng theo từng tháng. Di chuột vào cột sẽ hiển thị số liệu chi tiết."
+    },
+    {
+      "name": "Xuất báo cáo ra PDF",
+      "actor": "Trưởng phòng",
+      "evidence": "Từ màn hình báo cáo tháng, Trưởng phòng có thể: - Xuất báo cáo ra tệp PDF để gửi lãnh đạo;"
+    },
+    {
+      "name": "Xuất báo cáo ra Excel",
+      "actor": "Trưởng phòng",
+      "evidence": "Từ màn hình báo cáo tháng, Trưởng phòng có thể: - Xuất báo cáo ra tệp Excel để tiếp tục xử lý số liệu."
+    },
+    {
+      "name": "Lập lịch gửi báo cáo định kỳ (BC-06)",
+      "actor": "Quản trị viên",
+      "evidence": "| BC-06 | Lập lịch gửi báo cáo định kỳ | Quản trị viên | Gửi tự động vào ngày 1 hằng tháng |"
+    },
+    {
+      "name": "Xem danh sách hồ sơ quá hạn (BC-07)",
+      "actor": "Chuyên viên",
+      "evidence": "| BC-07 | Xem danh sách hồ sơ quá hạn | Chuyên viên | Chỉ thấy hồ sơ do mình xử lý |"
+    }
+  ]
+}
